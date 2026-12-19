@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiskunde OKAN Pro</title>
+<style>
+  :root {
+    --primair: #1a365d;
+    --accent: #2b6cb0;
+    --succes: #38a169;
+    --gevaar: #e53e3e;
+    --waarschuwing: #d69e2e;
+    --tekst: #1a202c;
+    --grijs: #4a5568;
+    --licht: #ebf8ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1a365d, #2c5282);
+    min-height: 100vh; padding: 12px; color: var(--tekst);
+    padding-top: env(safe-area-inset-top);
+  }
+  .container {
+    max-width: 1000px; margin: 0 auto; background: white;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  header {
+    background: linear-gradient(135deg, #1a365d, #2c5282);
+    color: white; padding: 15px 18px; position: relative;
+  }
+  header h1 { font-size: 1.3em; margin-bottom: 3px; }
+  header p { font-size: 0.75em; opacity: 0.9; }
+  .top-btns { position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; }
+  .top-btn {
+    background: rgba(255,255,255,0.2); color: white; border: none;
+    border-radius: 8px; padding: 6px 10px; font-size: 0.75em; cursor: pointer;
+    font-weight: bold;
+  }
+  .top-btn:hover { background: rgba(255,255,255,0.4); }
+
+  .finaliteit-kiezer {
+    display: flex; gap: 6px; padding: 12px 15px;
+    background: #f7fafc; border-bottom: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+  }
+  .finaliteit-btn {
+    flex: 1; min-width: 110px; padding: 10px 8px;
+    border: 2px solid #e2e8f0; border-radius: 10px;
+    background: white; cursor: pointer; font-weight: bold;
+    font-size: 0.8em; transition: all 0.2s; text-align: center;
+    min-height: 60px;
+  }
+  .finaliteit-btn:hover { border-color: var(--accent); }
+  .finaliteit-btn.actief { background: var(--accent); color: white; border-color: var(--accent); }
+  .finaliteit-btn .f-emoji { font-size: 1.5em; display: block; margin-bottom: 3px; }
+  .finaliteit-btn .f-naam { font-size: 0.9em; }
+
+  .jaar-kiezer {
+    display: flex; gap: 6px; padding: 10px 15px;
+    background: #edf2f7; border-bottom: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+  }
+  .jaar-btn {
+    flex: 1; min-width: 70px; padding: 8px 6px;
+    border: 2px solid transparent; border-radius: 8px;
+    background: white; cursor: pointer; font-weight: bold;
+    font-size: 0.8em; transition: all 0.2s; min-height: 40px;
+  }
+  .jaar-btn:hover { border-color: var(--accent); }
+  .jaar-btn.actief { background: var(--primair); color: white; }
+
+  .pagina { display: none; padding: 20px; }
+  .pagina.actief { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  h2 { color: var(--primair); font-size: 1.15em; margin-bottom: 10px; }
+  .btn {
+    padding: 11px 20px; border: none; border-radius: 25px;
+    font-size: 0.9em; font-weight: bold;
+    cursor: pointer; transition: all 0.2s; margin-top: 8px;
+    min-height: 44px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #2c5282); color: white; }
+  .btn-success { background: var(--succes); color: white; }
+  .btn-secondary { background: #edf2f7; color: var(--grijs); }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 6px 12px; font-size: 0.8em; min-height: 36px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .stats-balk {
+    display: flex; gap: 10px; justify-content: space-around;
+    background: var(--licht); padding: 12px; border-radius: 12px;
+    margin-bottom: 15px; font-size: 0.85em; font-weight: bold;
+    flex-wrap: wrap; color: var(--accent);
+  }
+  .thema-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .thema-kaart {
+    background: white; border: 3px solid #e2e8f0; border-radius: 15px;
+    padding: 18px; cursor: pointer; text-align: center; transition: all 0.25s; position: relative;
+  }
+  .thema-kaart:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+  .thema-kaart.voltooid { border-color: var(--succes); }
+  .thema-kaart.voltooid::after { content: '⭐'; position: absolute; top: 8px; right: 10px; font-size: 1.2em; }
+  .thema-kaart .t-emoji { font-size: 2.2em; display: block; margin-bottom: 8px; }
+  .thema-kaart .t-titel { font-weight: bold; font-size: 0.9em; color: var(--tekst); margin-bottom: 4px; }
+  .thema-kaart .t-sub { font-size: 0.72em; color: var(--grijs); }
+
+  .oefening-item {
+    background: white; border: 2px solid #e2e8f0; border-radius: 12px;
+    padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    transition: all 0.2s; min-height: 60px;
+  }
+  .oefening-item:hover { border-color: var(--accent); background: var(--licht); }
+  .oefening-item.voltooid { background: #f0fff4; border-color: var(--succes); }
+  .oef-num {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--primair); color: white;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;
+  }
+  .oefening-item.voltooid .oef-num { background: var(--succes); }
+  .oef-info { flex: 1; }
+  .oef-titel { font-weight: bold; font-size: 0.95em; color: var(--tekst); }
+  .oef-sub { font-size: 0.78em; color: var(--grijs); margin-top: 2px; }
+
+  .theorie-box {
+    background: var(--licht); border-left: 5px solid var(--accent);
+    padding: 15px; border-radius: 10px; margin-bottom: 15px;
+    font-size: 0.9em; line-height: 1.6;
+  }
+  .theorie-box strong { color: var(--accent); }
+  .oefening-box {
+    background: white; border: 2px solid var(--accent);
+    border-radius: 12px; padding: 18px; margin-bottom: 15px;
+  }
+  .mc-vraag {
+    background: #f7fafc; padding: 15px; border-radius: 10px;
+    margin-bottom: 12px; font-size: 0.95em; line-height: 1.6;
+  }
+  .mc-opties { display: flex; flex-direction: column; gap: 8px; }
+  .mc-optie {
+    background: white; border: 2px solid #e2e8f0; border-radius: 10px;
+    padding: 14px 16px; cursor: pointer; font-size: 0.92em;
+    text-align: left; transition: all 0.2s;
+    font-family: inherit; min-height: 44px;
+  }
+  .mc-optie:hover:not(:disabled) { background: var(--licht); border-color: var(--accent); }
+  .mc-optie.goed { background: #c6f6d5; border-color: var(--succes); }
+  .mc-optie.fout { background: #fed7d7; border-color: var(--gevaar); }
+  .mc-optie:disabled { cursor: not-allowed; }
+
+  .typ-veld {
+    width: 100%; padding: 14px; border: 3px solid #e2e8f0;
+    border-radius: 10px; font-size: 1em; font-family: inherit;
+    margin-bottom: 8px; min-height: 44px;
+  }
+  .typ-veld:focus { outline: none; border-color: var(--accent); }
+  .typ-veld.goed { border-color: var(--succes); background: #f0fff4; }
+  .typ-veld.fout { border-color: var(--gevaar); background: #fff5f5; }
+
+  .feedback {
+    padding: 12px; border-radius: 8px; margin-top: 10px;
+    font-weight: bold; text-align: center; font-size: 0.9em;
+  }
+  .feedback.goed { background: #c6f6d5; color: #22543d; }
+  .feedback.fout { background: #fed7d7; color: #742a2a; }
+
+  .svg-box {
+    display: flex; justify-content: center; align-items: center;
+    padding: 15px; background: white; border-radius: 10px;
+    margin-bottom: 15px; min-height: 150px;
+    border: 1px solid #e2e8f0;
+  }
+  .svg-box svg {
+    max-width: 100%; height: auto;
+    display: block;
+  }
+
+  .breuk-vis {
+    display: inline-flex; flex-direction: column;
+    align-items: center; margin: 0 5px;
+    font-size: 1.3em; font-weight: bold;
+  }
+  .breuk-vis .teller { padding: 0 6px; border-bottom: 3px solid var(--tekst); }
+  .breuk-vis .noemer { padding: 0 6px; }
+
+  .stappen-box {
+    background: #fefcbf; border-left: 5px solid var(--waarschuwing);
+    padding: 12px; border-radius: 8px; margin-bottom: 12px;
+    font-size: 0.85em; line-height: 1.6;
+  }
+  .stappen-box strong { color: #744210; }
+
+  .getallenlijn {
+    display: flex; align-items: center; gap: 2px;
+    margin: 10px 0; flex-wrap: nowrap; overflow-x: auto;
+  }
+  .getallenlijn-lijn {
+    display: flex; align-items: center; position: relative;
+    width: 100%; height: 40px; padding: 0 10px;
+  }
+
+  .modal-achtergrond {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7); z-index: 9999;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-inhoud {
+    background: white; border-radius: 15px; padding: 25px;
+    max-width: 400px; width: 100%; text-align: center;
+  }
+
+  @media (max-width: 500px) {
+    .thema-grid { grid-template-columns: 1fr 1fr; }
+    header h1 { font-size: 1.1em; }
+    .finaliteit-btn { min-width: 90px; font-size: 0.7em; }
+    .jaar-btn { min-width: 55px; font-size: 0.7em; }
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; border-radius: 0; }
+    .top-btns, .finaliteit-kiezer, .jaar-kiezer, .btn, .modal-achtergrond { display: none !important; }
+    .pagina { display: none !important; }
+    .pagina.actief { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📐 Wiskunde OKAN Pro</h1>
+    <p>Oefen per jaar en finaliteit — GO! leerplannen</p>
+    <div class="top-btns">
+      <button class="top-btn" onclick="window.print()">🖨️ Print</button>
+      <button class="top-btn" onclick="vraagReset()">🔄 Reset</button>
+    </div>
+  </header>
+
+  <div class="finaliteit-kiezer" id="finaliteitKiezer">
+    <button class="finaliteit-btn actief" data-finaliteit="doorstroom" onclick="kiesFinaliteit('doorstroom')">
+      <span class="f-emoji">🟢</span>
+      <span class="f-naam">Doorstroom</span>
+    </button>
+    <button class="finaliteit-btn" data-finaliteit="dubbel" onclick="kiesFinaliteit('dubbel')">
+      <span class="f-emoji">🔵</span>
+      <span class="f-naam">Dubbele finaliteit</span>
+    </button>
+    <button class="finaliteit-btn" data-finaliteit="arbeid" onclick="kiesFinaliteit('arbeid')">
+      <span class="f-emoji">🟠</span>
+      <span class="f-naam">Arbeidsmarkt</span>
+    </button>
+  </div>
+
+  <div class="jaar-kiezer" id="jaarKiezer">
+    <button class="jaar-btn actief" data-jaar="1" onclick="kiesJaar(1)">1e</button>
+    <button class="jaar-btn" data-jaar="2" onclick="kiesJaar(2)">2e</button>
+    <button class="jaar-btn" data-jaar="3" onclick="kiesJaar(3)">3e</button>
+    <button class="jaar-btn" data-jaar="4" onclick="kiesJaar(4)">4e</button>
+    <button class="jaar-btn" data-jaar="5" onclick="kiesJaar(5)">5e</button>
+    <button class="jaar-btn" data-jaar="6" onclick="kiesJaar(6)">6e</button>
+  </div>
+
+  <div class="pagina actief" id="pagina-themas">
+    <div class="stats-balk" id="statsBalk"></div>
+    <h2 id="themasTitel"></h2>
+    <div class="thema-grid" id="themaGrid"></div>
+  </div>
+
+  <div class="pagina" id="pagina-oefeningen">
+    <button class="btn btn-secondary btn-sm" onclick="terugNaarThemas()" style="margin-bottom:15px;">← Terug</button>
+    <h2 id="oefeningenTitel"></h2>
+    <div id="oefeningenLijst"></div>
+  </div>
+
+  <div class="pagina" id="pagina-oefening">
+    <button class="btn btn-secondary btn-sm" onclick="terugNaarOefeningen()" style="margin-bottom:15px;">← Terug</button>
+    <div id="oefeningInhoud"></div>
+  </div>
+</div>
+
+<script>
+// ============ CONSTANTEN ============
+var DB_KEY = 'wiskunde_okan_v2';
+var huidigeFinaliteit = 'doorstroom';
+var huidigJaar = 1;
+var huidigThemaId = null;
+var huidigeOefeningId = null;
+var oefeningState = null;
+
+// ============ THEMA'S ============
+var themaData = {
+  doorstroom: {
+    1: [
+      { id: 'd1-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Gehele getallen, breuken, procenten' },
+      { id: 'd1-2', emoji: '📐', titel: 'Meetkunde', sub: 'Vlakke figuren, hoeken, omtrek' },
+      { id: 'd1-3', emoji: '📊', titel: 'Statistiek', sub: 'Tabellen, grafieken, gemiddelde' }
+    ],
+    2: [
+      { id: 'd2-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Rationale getallen, machten, wortels' },
+      { id: 'd2-2', emoji: '📐', titel: 'Meetkunde', sub: 'Congruentie, Pythagoras' },
+      { id: 'd2-3', emoji: '📈', titel: 'Functies', sub: 'Eerstegraadsfuncties, evenredigheid' }
+    ],
+    3: [
+      { id: 'd3-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Reële getallen, machten, wortels' },
+      { id: 'd3-2', emoji: '📐', titel: 'Meetkunde', sub: 'Gelijkvormigheid, Thales' },
+      { id: 'd3-3', emoji: '📈', titel: 'Functies', sub: 'Tweedegraadsfuncties, analytische meetkunde' }
+    ],
+    4: [
+      { id: 'd4-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Logaritmen, machten' },
+      { id: 'd4-2', emoji: '📐', titel: 'Meetkunde', sub: 'Goniometrie, vectoren' },
+      { id: 'd4-3', emoji: '📈', titel: 'Functies', sub: 'Tweedegraadsfuncties, stelsels' }
+    ],
+    5: [
+      { id: 'd5-1', emoji: '📈', titel: 'Analyse', sub: 'Afgeleiden, limieten' },
+      { id: 'd5-2', emoji: '📐', titel: 'Meetkunde', sub: 'Analytische meetkunde, vectoren' },
+      { id: 'd5-3', emoji: '📊', titel: 'Statistiek', sub: 'Kansrekenen, spreidingsmaten' }
+    ],
+    6: [
+      { id: 'd6-1', emoji: '📈', titel: 'Analyse', sub: 'Integralen, functieonderzoek' },
+      { id: 'd6-2', emoji: '📐', titel: 'Meetkunde', sub: 'Ruimtemeetkunde, vectoren' },
+      { id: 'd6-3', emoji: '📊', titel: 'Statistiek', sub: 'Normale verdeling, hypothesen' }
+    ]
+  },
+  dubbel: {
+    1: [
+      { id: 'df1-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Gehele getallen, breuken, procenten' },
+      { id: 'df1-2', emoji: '📐', titel: 'Meetkunde', sub: 'Vlakke figuren, omtrek, oppervlakte' },
+      { id: 'df1-3', emoji: '📊', titel: 'Statistiek', sub: 'Tabellen, grafieken, gemiddelde' }
+    ],
+    2: [
+      { id: 'df2-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Rationale getallen, machten, wortels' },
+      { id: 'df2-2', emoji: '📐', titel: 'Meetkunde', sub: 'Congruentie, Pythagoras, Thales' },
+      { id: 'df2-3', emoji: '📈', titel: 'Functies', sub: 'Eerstegraadsfuncties, evenredigheid' }
+    ],
+    3: [
+      { id: 'df3-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Reële getallen, machten' },
+      { id: 'df3-2', emoji: '📐', titel: 'Meetkunde', sub: 'Gelijkvormigheid, Pythagoras' },
+      { id: 'df3-3', emoji: '📈', titel: 'Functies', sub: 'Tweedegraadsfuncties, stelsels' }
+    ],
+    4: [
+      { id: 'df4-1', emoji: '🔢', titel: 'Getallenleer', sub: 'Reële getallen, machten' },
+      { id: 'df4-2', emoji: '📐', titel: 'Meetkunde', sub: 'Goniometrie, vectoren' },
+      { id: 'df4-3', emoji: '📈', titel: 'Functies', sub: 'Tweedegraadsfuncties' }
+    ],
+    5: [
+      { id: 'df5-1', emoji: '📈', titel: 'Analyse', sub: 'Afgeleiden, grafieken' },
+      { id: 'df5-2', emoji: '📐', titel: 'Meetkunde', sub: 'Toegepaste ruimtemeetkunde' },
+      { id: 'df5-3', emoji: '📊', titel: 'Statistiek', sub: 'Beschrijvende statistiek' }
+    ],
+    6: [
+      { id: 'df6-1', emoji: '📈', titel: 'Analyse', sub: 'Afgeleiden, functieonderzoek' },
+      { id: 'df6-2', emoji: '📐', titel: 'Meetkunde', sub: 'Goniometrie, vectoren' },
+      { id: 'df6-3', emoji: '📊', titel: 'Statistiek', sub: 'Kansrekenen' }
+    ]
+  },
+  arbeid: {
+    1: [
+      { id: 'a1-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Optellen, aftrekken, vermenigvuldigen' },
+      { id: 'a1-2', emoji: '📐', titel: 'Meten', sub: 'Lengte, omtrek, oppervlakte' },
+      { id: 'a1-3', emoji: '💰', titel: 'Geld', sub: 'Betalen, wisselgeld, prijzen' }
+    ],
+    2: [
+      { id: 'a2-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Breuken, procenten, verhoudingen' },
+      { id: 'a2-2', emoji: '📐', titel: 'Meten', sub: 'Inhoud, volume, schaal' },
+      { id: 'a2-3', emoji: '📊', titel: 'Tabellen', sub: 'Lezen, interpreteren' }
+    ],
+    3: [
+      { id: 'a3-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Procenten, verhoudingen, korting' },
+      { id: 'a3-2', emoji: '📐', titel: 'Meten', sub: 'Oppervlakte, inhoud, materiaal' },
+      { id: 'a3-3', emoji: '💰', titel: 'Financieel', sub: 'Budget, kosten, facturen' }
+    ],
+    4: [
+      { id: 'a4-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Procenten, intrest, korting' },
+      { id: 'a4-2', emoji: '📐', titel: 'Meten', sub: 'Volume, gewicht, snelheid' },
+      { id: 'a4-3', emoji: '📊', titel: 'Statistiek', sub: 'Grafieken, gemiddelde' }
+    ],
+    5: [
+      { id: 'a5-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Machtsverheffing, procenten' },
+      { id: 'a5-2', emoji: '📐', titel: 'Meten', sub: 'Inhoud, volume, schaal' },
+      { id: 'a5-3', emoji: '💰', titel: 'Financieel', sub: 'Loon, belasting, budget' }
+    ],
+    6: [
+      { id: 'a6-1', emoji: '🔢', titel: 'Functioneel rekenen', sub: 'Procenten, verhoudingen' },
+      { id: 'a6-2', emoji: '📐', titel: 'Meten', sub: 'Oppervlakte, inhoud, materiaal' },
+      { id: 'a6-3', emoji: '📊', titel: 'Statistiek', sub: 'Kruistabellen, kansen' }
+    ]
+  }
+};
+
+// ============ SVG-VISUALISATIES ============
+var SVG = {
+  rechthoek: function(l, b, label) {
+    return '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="30" y="30" width="140" height="60" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<text x="100" y="65" text-anchor="middle" font-size="14" fill="#1a365d">' + (label || l + ' × ' + b) + '</text>' +
+      '<text x="100" y="105" text-anchor="middle" font-size="12" fill="#4a5568">lengte = ' + l + ', breedte = ' + b + '</text>' +
+      '</svg>';
+  },
+  driehoek: function(a, b, c, label) {
+    return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet">' +
+      '<polygon points="100,20 30,120 170,120" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<text x="100" y="15" text-anchor="middle" font-size="12" fill="#1a365d">' + (label || a) + '</text>' +
+      '<text x="35" y="80" text-anchor="end" font-size="12" fill="#1a365d">' + (b || '') + '</text>' +
+      '<text x="170" y="80" text-anchor="start" font-size="12" fill="#1a365d">' + (c || '') + '</text>' +
+      '</svg>';
+  },
+  breuk: function(teller, noemer) {
+    return '<div class="breuk-vis">' +
+      '<span class="teller">' + teller + '</span>' +
+      '<span class="noemer">' + noemer + '</span>' +
+      '</div>';
+  },
+  breukbalk: function(delen, gevuld) {
+    var breedte = 200;
+    var stukBreedte = breedte / delen;
+    var html = '<svg viewBox="0 0 220 40" preserveAspectRatio="xMidYMid meet">';
+    for (var i = 0; i < delen; i++) {
+      var kleur = i < gevuld ? '#2b6cb0' : '#e2e8f0';
+      html += '<rect x="' + (10 + i * stukBreedte) + '" y="5" width="' + stukBreedte + '" height="30" fill="' + kleur + '" stroke="#1a365d" stroke-width="1"/>';
+    }
+    html += '</svg>';
+    return html;
+  },
+  getallenlijn: function(min, max, stap, gemarkeerd) {
+    var html = '<svg viewBox="0 0 400 60" preserveAspectRatio="xMidYMid meet">';
+    html += '<line x1="20" y1="30" x2="380" y2="30" stroke="#1a365d" stroke-width="2"/>';
+    for (var i = min; i <= max; i += stap) {
+      var x = 20 + ((i - min) / (max - min)) * 360;
+      html += '<line x1="' + x + '" y1="25" x2="' + x + '" y2="35" stroke="#1a365d" stroke-width="2"/>';
+      html += '<text x="' + x + '" y="55" text-anchor="middle" font-size="12" fill="#4a5568">' + i + '</text>';
+      if (gemarkeerd && gemarkeerd.indexOf(i) !== -1) {
+        html += '<circle cx="' + x + '" cy="30" r="6" fill="#e53e3e"/>';
+      }
+    }
+    html += '</svg>';
+    return html;
+  },
+  parabool: function() {
+    return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet">' +
+      '<line x1="10" y1="75" x2="190" y2="75" stroke="#4a5568" stroke-width="1"/>' +
+      '<line x1="100" y1="10" x2="100" y2="140" stroke="#4a5568" stroke-width="1"/>' +
+      '<path d="M 30,20 Q 100,140 170,20" fill="none" stroke="#2b6cb0" stroke-width="3"/>' +
+      '<text x="180" y="70" font-size="12" fill="#4a5568">x</text>' +
+      '<text x="105" y="20" font-size="12" fill="#4a5568">y</text>' +
+      '</svg>';
+  },
+  rechte: function() {
+    return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet">' +
+      '<line x1="10" y1="75" x2="190" y2="75" stroke="#4a5568" stroke-width="1"/>' +
+      '<line x1="100" y1="10" x2="100" y2="140" stroke="#4a5568" stroke-width="1"/>' +
+      '<line x1="20" y1="130" x2="180" y2="20" stroke="#2b6cb0" stroke-width="3"/>' +
+      '<text x="180" y="70" font-size="12" fill="#4a5568">x</text>' +
+      '<text x="105" y="20" font-size="12" fill="#4a5568">y</text>' +
+      '</svg>';
+  },
+  cirkel: function(r) {
+    return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">' +
+      '<circle cx="100" cy="100" r="' + (r || 60) + '" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<circle cx="100" cy="100" r="3" fill="#1a365d"/>' +
+      '<line x1="100" y1="100" x2="' + (100 + (r || 60)) + '" y2="100" stroke="#e53e3e" stroke-width="2"/>' +
+      '<text x="130" y="95" font-size="12" fill="#e53e3e">r</text>' +
+      '</svg>';
+  },
+  klok: function(uur, minuut) {
+    var mHoek = (minuut || 0) * 6 - 90;
+    var uHoek = (uur % 12) * 30 + (minuut || 0) * 0.5 - 90;
+    var mx = 100 + 40 * Math.cos(mHoek * Math.PI / 180);
+    var my = 100 + 40 * Math.sin(mHoek * Math.PI / 180);
+    var ux = 100 + 25 * Math.cos(uHoek * Math.PI / 180);
+    var uy = 100 + 25 * Math.sin(uHoek * Math.PI / 180);
+    return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">' +
+      '<circle cx="100" cy="100" r="80" fill="white" stroke="#1a365d" stroke-width="3"/>' +
+      '<line x1="100" y1="100" x2="' + mx + '" y2="' + my + '" stroke="#e53e3e" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="100" y1="100" x2="' + ux + '" y2="' + uy + '" stroke="#1a365d" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="100" r="5" fill="#1a365d"/>' +
+      '</svg>';
+  },
+  staafdiagram: function(data) {
+    var max = Math.max.apply(null, data) || 1;
+    var html = '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">';
+    var breedte = 250 / data.length;
+    data.forEach(function(v, i) {
+      var hoogte = (v / max) * 150;
+      var x = 25 + i * breedte;
+      var y = 170 - hoogte;
+      html += '<rect x="' + (x + 5) + '" y="' + y + '" width="' + (breedte - 10) + '" height="' + hoogte + '" fill="#2b6cb0"/>';
+      html += '<text x="' + (x + breedte/2) + '" y="190" text-anchor="middle" font-size="10" fill="#4a5568">' + (i+1) + '</text>';
+      html += '<text x="' + (x + breedte/2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" fill="#1a365d">' + v + '</text>';
+    });
+    html += '<line x1="20" y1="170" x2="280" y2="170" stroke="#4a5568" stroke-width="1"/>';
+    html += '</svg>';
+    return html;
+  },
+  vierkant: function(zijde) {
+    return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">' +
+      '<rect x="40" y="40" width="120" height="120" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<text x="100" y="105" text-anchor="middle" font-size="20" fill="#1a365d">' + zijde + ' cm</text>' +
+      '</svg>';
+  },
+  balk: function(l, b, h) {
+    return '<svg viewBox="0 0 250 200" preserveAspectRatio="xMidYMid meet">' +
+      '<polygon points="30,80 150,80 150,160 30,160" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<polygon points="30,80 60,50 180,50 150,80" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<polygon points="150,80 180,50 180,130 150,160" fill="#90cdf4" stroke="#2b6cb0" stroke-width="2"/>' +
+      '<text x="90" y="125" text-anchor="middle" font-size="12" fill="#1a365d">' + l + ' × ' + b + '</text>' +
+      '<text x="165" y="105" text-anchor="start" font-size="12" fill="#1a365d">h=' + h + '</text>' +
+      '</svg>';
+  }
+};
+
+// ============ OEFENINGEN DATA (uitgebreid: 6-12 per thema) ============
+var oefeningenData = {
+  // ===== DOORSTROOM 1e JAAR =====
+  'd1-1': {
+    titel: 'Getallenleer — 1e jaar doorstroom',
+    theorie: 'In het eerste jaar leer je rekenen met <strong>gehele getallen, breuken en procenten</strong>.<br><br><strong>Belangrijk:</strong> Je leert ook hoe je breuken omzet naar procenten en omgekeerd.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is 25% als breuk?', opties: ['1/2', '1/4', '1/3'], juist: 1, svg: 'breukbalk_4_1' },
+      { type: 'mc', vraag: 'Wat is 3/4 als procent?', opties: ['50%', '75%', '25%'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 15 + 27', opties: ['32', '42', '52'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 8 × 7', opties: ['48', '56', '64'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 50% van 80', opties: ['30', '40', '50'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 10% als breuk?', opties: ['1/10', '1/5', '1/2'], juist: 0 },
+      { type: 'typ', vraag: 'Bereken: 100 - 37 = ___', juist: ['63'] },
+      { type: 'typ', vraag: 'Bereken: 1/2 van 40 = ___', juist: ['20'] },
+      { type: 'typ', vraag: 'Bereken: 25% van 100 = ___', juist: ['25'] },
+      { type: 'typ', vraag: 'Bereken: 2/4 = ___/2 (vereenvoudig)', juist: ['1'] }
+    ]
+  },
+  'd1-2': {
+    titel: 'Meetkunde — 1e jaar doorstroom',
+    theorie: 'Je leert over <strong>vlakke figuren, hoeken, omtrek en oppervlakte</strong>.<br><br><strong>Formules:</strong><br>• Omtrek vierkant = 4 × zijde<br>• Oppervlakte rechthoek = lengte × breedte',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is de omtrek van een vierkant met zijde 5 cm?', opties: ['10 cm', '20 cm', '25 cm'], juist: 1, svg: 'vierkant_5' },
+      { type: 'mc', vraag: 'Wat is de oppervlakte van een rechthoek van 4 m × 6 m?', opties: ['10 m²', '20 m²', '24 m²'], juist: 2, svg: 'rechthoek_4_6' },
+      { type: 'mc', vraag: 'Hoeveel graden is een rechte hoek?', opties: ['45°', '90°', '180°'], juist: 1 },
+      { type: 'mc', vraag: 'Hoeveel graden is een gestrekte hoek?', opties: ['90°', '180°', '360°'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is de omtrek van een vierkant met zijde 7 cm?', opties: ['14 cm', '21 cm', '28 cm'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is de oppervlakte van een vierkant met zijde 5?', opties: ['10', '20', '25'], juist: 2 },
+      { type: 'typ', vraag: 'Omtrek van een vierkant met zijde 7 cm = ___ cm', juist: ['28'] },
+      { type: 'typ', vraag: 'Oppervlakte van een rechthoek 5 m × 3 m = ___ m²', juist: ['15'] },
+      { type: 'typ', vraag: 'Oppervlakte vierkant zijde 4 = ___', juist: ['16'] },
+      { type: 'typ', vraag: 'Omtrek rechthoek 3 × 5 = ___', juist: ['16'] }
+    ]
+  },
+  'd1-3': {
+    titel: 'Statistiek — 1e jaar doorstroom',
+    theorie: 'Je leert <strong>tabellen en grafieken lezen</strong> en het <strong>gemiddelde berekenen</strong>.<br><br><strong>Gemiddelde:</strong> som van alle getallen gedeeld door het aantal getallen.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is het gemiddelde van 4, 6 en 8?', opties: ['5', '6', '7'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is het gemiddelde van 10, 20 en 30?', opties: ['15', '20', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is de mediaan van 2, 5, 7, 9, 12?', opties: ['5', '7', '9'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is de modus van 1, 2, 2, 3, 4?', opties: ['1', '2', '3'], juist: 1 },
+      { type: 'mc', vraag: 'Hoe heet het vaakst voorkomende getal?', opties: ['Mediaan', 'Modus', 'Gemiddelde'], juist: 1 },
+      { type: 'typ', vraag: 'Gemiddelde van 2, 4, 6, 8 = ___', juist: ['5'] },
+      { type: 'typ', vraag: 'Gemiddelde van 10 en 20 = ___', juist: ['15'] },
+      { type: 'typ', vraag: 'Gemiddelde van 3, 5, 7 = ___', juist: ['5'] }
+    ]
+  },
+
+  // ===== DOORSTROOM 2e JAAR =====
+  'd2-1': {
+    titel: 'Getallenleer — 2e jaar doorstroom',
+    theorie: 'Je leert rekenen met <strong>rationale getallen, machten en vierkantswortels</strong>.<br><br><strong>Tip:</strong> √25 = 5 want 5 × 5 = 25.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is √16?', opties: ['2', '4', '8'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2³?', opties: ['6', '8', '9'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √81?', opties: ['7', '8', '9'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is 3²?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √25?', opties: ['4', '5', '6'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2⁴?', opties: ['8', '16', '32'], juist: 1 },
+      { type: 'typ', vraag: '√49 = ___', juist: ['7'] },
+      { type: 'typ', vraag: '3² = ___', juist: ['9'] },
+      { type: 'typ', vraag: '√100 = ___', juist: ['10'] },
+      { type: 'typ', vraag: '2⁵ = ___', juist: ['32'] }
+    ]
+  },
+  'd2-2': {
+    titel: 'Meetkunde — 2e jaar doorstroom',
+    theorie: 'Je leert over <strong>congruentie en de stelling van Pythagoras</strong>.<br><br><strong>Pythagoras:</strong> a² + b² = c² (c is de schuine zijde).',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij een rechthoekige driehoek met zijden 3 en 4, wat is de schuine zijde?', opties: ['5', '6', '7'], juist: 0, svg: 'driehoek_3_4_5' },
+      { type: 'mc', vraag: 'Wat is 3² + 4²?', opties: ['7', '12', '25'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is 5²?', opties: ['10', '25', '20'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 6²?', opties: ['12', '36', '24'], juist: 1 },
+      { type: 'mc', vraag: 'Bij zijden 5 en 12, schuine zijde?', opties: ['13', '14', '15'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is 8² + 6²?', opties: ['14', '100', '48'], juist: 1 },
+      { type: 'typ', vraag: 'Bij zijden 6 en 8, schuine zijde = ___', juist: ['10'] },
+      { type: 'typ', vraag: '5² + 12² = ___', juist: ['169'] },
+      { type: 'typ', vraag: '√169 = ___', juist: ['13'] },
+      { type: 'typ', vraag: 'Bij zijden 7 en 24, schuine zijde = ___', juist: ['25'] }
+    ]
+  },
+  'd2-3': {
+    titel: 'Functies — 2e jaar doorstroom',
+    theorie: 'Je leert over <strong>eerstegraadsfuncties en evenredigheid</strong>.<br><br><strong>Recht evenredig:</strong> y = a × x. Als x verdubbelt, verdubbelt y.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Als 1 kg appelen €2 kost, hoeveel kost 3 kg?', opties: ['€4', '€6', '€8'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = 2x, wat is y als x = 5?', opties: ['7', '10', '12'], juist: 1, svg: 'rechte' },
+      { type: 'mc', vraag: 'Bij y = 3x, wat is y als x = 4?', opties: ['7', '12', '15'], juist: 1 },
+      { type: 'mc', vraag: 'Is y = 2x een rechte lijn?', opties: ['Ja', 'Nee'], juist: 0 },
+      { type: 'mc', vraag: 'Als 2 broden €4 kosten, kosten 5 broden?', opties: ['€8', '€10', '€12'], juist: 1 },
+      { type: 'typ', vraag: 'Bij y = 3x, wat is y als x = 4?', juist: ['12'] },
+      { type: 'typ', vraag: 'Als 2 broden €4 kosten, kosten 5 broden €___', juist: ['10'] },
+      { type: 'typ', vraag: 'Bij y = 5x, y als x = 3 = ___', juist: ['15'] }
+    ]
+  },
+
+  // ===== DOORSTROOM 3e JAAR =====
+  'd3-1': {
+    titel: 'Getallenleer — 3e jaar doorstroom',
+    theorie: 'Je leert rekenen met <strong>reële getallen, machten en wortels</strong>.<br><br><strong>Let op:</strong> √2 is een irrationaal getal.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is √144?', opties: ['10', '12', '14'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2⁴?', opties: ['8', '16', '32'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √225?', opties: ['12', '15', '18'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 4³?', opties: ['12', '64', '16'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 5²?', opties: ['10', '20', '25'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is 10²?', opties: ['20', '100', '1000'], juist: 1 },
+      { type: 'typ', vraag: '√169 = ___', juist: ['13'] },
+      { type: 'typ', vraag: '5² = ___', juist: ['25'] },
+      { type: 'typ', vraag: '4³ = ___', juist: ['64'] },
+      { type: 'typ', vraag: '√400 = ___', juist: ['20'] }
+    ]
+  },
+  'd3-2': {
+    titel: 'Meetkunde — 3e jaar doorstroom',
+    theorie: 'Je leert over <strong>gelijkvormigheid, de stelling van Thales en Pythagoras</strong>.<br><br><strong>Gelijkvormig:</strong> zelfde vorm, andere grootte.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Twee driehoeken zijn gelijkvormig als...', opties: ['ze even groot zijn', 'hun hoeken gelijk zijn', 'ze dezelfde kleur hebben'], juist: 1 },
+      { type: 'mc', vraag: 'Bij een vergroting met factor 2, wat gebeurt met de oppervlakte?', opties: ['×2', '×4', '×8'], juist: 1 },
+      { type: 'mc', vraag: 'Bij een vergroting met factor 3, wat gebeurt met het volume?', opties: ['×3', '×9', '×27'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is 9² + 12²?', opties: ['21', '144', '225'], juist: 2 },
+      { type: 'mc', vraag: 'Bij zijden 9 en 12, schuine zijde?', opties: ['13', '15', '17'], juist: 1 },
+      { type: 'typ', vraag: 'Bij zijden 9 en 12, schuine zijde = ___', juist: ['15'] },
+      { type: 'typ', vraag: 'Vergrotingsfactor 3: oppervlakte wordt × ___', juist: ['9'] },
+      { type: 'typ', vraag: 'Bij zijden 8 en 15, schuine zijde = ___', juist: ['17'] }
+    ]
+  },
+  'd3-3': {
+    titel: 'Functies — 3e jaar doorstroom',
+    theorie: 'Je leert over <strong>tweedegraadsfuncties en analytische meetkunde</strong>.<br><br><strong>Parabool:</strong> y = ax² + bx + c.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is de grafiek van y = x²?', opties: ['Rechte lijn', 'Parabool', 'Cirkel'], juist: 1, svg: 'parabool' },
+      { type: 'mc', vraag: 'Bij y = x², wat is y als x = 3?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = x², wat is y als x = -3?', opties: ['9', '-9', '6'], juist: 0 },
+      { type: 'mc', vraag: 'Bij y = x², wat is y als x = 0?', opties: ['0', '1', '-1'], juist: 0 },
+      { type: 'mc', vraag: 'Hoeveel nulpunten heeft y = x² - 4?', opties: ['0', '1', '2'], juist: 2 },
+      { type: 'mc', vraag: 'Hoeveel nulpunten heeft y = x² + 1?', opties: ['0', '1', '2'], juist: 0 },
+      { type: 'typ', vraag: 'Bij y = x², wat is y als x = 4?', juist: ['16'] },
+      { type: 'typ', vraag: 'Bij y = 2x², wat is y als x = 3?', juist: ['18'] },
+      { type: 'typ', vraag: 'Los op: x² = 9. x = ___ of -3', juist: ['3'] },
+      { type: 'typ', vraag: 'Los op: x² = 25. x = 5 of ___', juist: ['-5'] }
+    ]
+  },
+
+  // ===== DOORSTROOM 4e JAAR =====
+  'd4-1': {
+    titel: 'Getallenleer — 4e jaar doorstroom',
+    theorie: 'Je leert over <strong>reële getallen, machten en logaritmen</strong>.<br><br><strong>Logaritme:</strong> log₂(8) = 3 want 2³ = 8.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is log₂(8)?', opties: ['2', '3', '4'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2⁵?', opties: ['16', '32', '64'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is log₂(16)?', opties: ['2', '3', '4'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is 3⁴?', opties: ['12', '27', '81'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is log₁₀(100)?', opties: ['1', '2', '3'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is log₁₀(1000)?', opties: ['2', '3', '4'], juist: 1 },
+      { type: 'typ', vraag: 'log₂(16) = ___', juist: ['4'] },
+      { type: 'typ', vraag: '3⁴ = ___', juist: ['81'] },
+      { type: 'typ', vraag: 'log₁₀(100) = ___', juist: ['2'] },
+      { type: 'typ', vraag: '2⁶ = ___', juist: ['64'] }
+    ]
+  },
+  'd4-2': {
+    titel: 'Meetkunde — 4e jaar doorstroom',
+    theorie: 'Je leert over <strong>goniometrie en vectoren</strong>.<br><br><strong>Sinus, cosinus, tangens:</strong> verhoudingen in een rechthoekige driehoek.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is sin(30°)?', opties: ['0,5', '1', '0'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is cos(60°)?', opties: ['0,5', '1', '0'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is tan(45°)?', opties: ['0', '1', '2'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is sin(90°)?', opties: ['0', '0,5', '1'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is cos(0°)?', opties: ['0', '0,5', '1'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is tan(0°)?', opties: ['0', '1', 'oneindig'], juist: 0 },
+      { type: 'typ', vraag: 'sin(90°) = ___', juist: ['1'] },
+      { type: 'typ', vraag: 'cos(0°) = ___', juist: ['1'] },
+      { type: 'typ', vraag: 'tan(45°) = ___', juist: ['1'] }
+    ]
+  },
+  'd4-3': {
+    titel: 'Functies — 4e jaar doorstroom',
+    theorie: 'Je leert over <strong>tweedegraadsfuncties en stelsels</strong>.<br><br><strong>Discriminant:</strong> D = b² - 4ac. Bepaalt het aantal oplossingen.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij y = x² - 4, hoeveel nulpunten?', opties: ['0', '1', '2'], juist: 2 },
+      { type: 'mc', vraag: 'Bij y = x² + 1, hoeveel nulpunten?', opties: ['0', '1', '2'], juist: 0 },
+      { type: 'mc', vraag: 'Bij y = x², hoeveel nulpunten?', opties: ['0', '1', '2'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = x² - 9, nulpunten?', opties: ['1', '2', '0'], juist: 1 },
+      { type: 'mc', vraag: 'Los op: x² = 16. x = ?', opties: ['4', '±4', '8'], juist: 1 },
+      { type: 'typ', vraag: 'Los op: x² = 9. x = ___ of -3', juist: ['3'] },
+      { type: 'typ', vraag: 'Los op: x² = 16. x = 4 of ___', juist: ['-4'] },
+      { type: 'typ', vraag: 'Los op: x² = 36. x = ___ of -6', juist: ['6'] }
+    ]
+  },
+
+  // ===== DOORSTROOM 5e JAAR =====
+  'd5-1': {
+    titel: 'Analyse — 5e jaar doorstroom',
+    theorie: 'Je leert over <strong>afgeleiden en limieten</strong>.<br><br><strong>Afgeleide:</strong> geeft de helling van de grafiek. f(x) = x² → f\'(x) = 2x.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is de afgeleide van f(x) = x²?', opties: ['x', '2x', 'x³'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van f(x) = 3x?', opties: ['3', 'x', '3x²'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van f(x) = x³?', opties: ['3x²', 'x²', 'x⁴'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van f(x) = 5?', opties: ['5', '0', 'x'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van f(x) = 2x + 3?', opties: ['2', '2x', '3'], juist: 0 },
+      { type: 'typ', vraag: 'Afgeleide van f(x) = x³ = ___x²', juist: ['3'] },
+      { type: 'typ', vraag: 'Afgeleide van f(x) = 5x = ___', juist: ['5'] },
+      { type: 'typ', vraag: 'Afgeleide van x⁴ = ___x³', juist: ['4'] },
+      { type: 'typ', vraag: 'Afgeleide van 7 = ___', juist: ['0'] }
+    ]
+  },
+  'd5-2': {
+    titel: 'Meetkunde — 5e jaar doorstroom',
+    theorie: 'Je leert over <strong>analytische meetkunde en vectoren</strong>.<br><br><strong>Vector:</strong> heeft grootte en richting.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is de lengte van vector (3, 4)?', opties: ['5', '7', '12'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is het inproduct van (1, 0) en (0, 1)?', opties: ['0', '1', '-1'], juist: 0 },
+      { type: 'mc', vraag: 'Lengte van vector (6, 8)?', opties: ['10', '12', '14'], juist: 0 },
+      { type: 'mc', vraag: 'Inproduct van (2, 3) en (4, 5)?', opties: ['20', '23', '26'], juist: 1 },
+      { type: 'mc', vraag: 'Lengte van vector (5, 12)?', opties: ['13', '15', '17'], juist: 0 },
+      { type: 'typ', vraag: 'Lengte van vector (6, 8) = ___', juist: ['10'] },
+      { type: 'typ', vraag: 'Inproduct van (2, 3) en (4, 5) = ___', juist: ['23'] },
+      { type: 'typ', vraag: 'Lengte van vector (5, 12) = ___', juist: ['13'] }
+    ]
+  },
+  'd5-3': {
+    titel: 'Statistiek — 5e jaar doorstroom',
+    theorie: 'Je leert over <strong>kansrekenen en spreidingsmaten</strong>.<br><br><strong>Kans:</strong> aantal gunstige uitkomsten / totaal aantal uitkomsten.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Kans om kop te gooien met een munt?', opties: ['0', '0,5', '1'], juist: 1 },
+      { type: 'mc', vraag: 'Kans om 6 te gooien met een dobbelsteen?', opties: ['1/6', '1/2', '1'], juist: 0 },
+      { type: 'mc', vraag: 'Kans om 3 te gooien met dobbelsteen?', opties: ['1/6', '1/3', '1/2'], juist: 0 },
+      { type: 'mc', vraag: 'Kans om even nummer te gooien?', opties: ['1/6', '1/3', '1/2'], juist: 2 },
+      { type: 'mc', vraag: 'Kans om 1 of 2 te gooien?', opties: ['1/6', '2/6', '3/6'], juist: 1 },
+      { type: 'typ', vraag: 'Kans om 3 te gooien = 1/___', juist: ['6'] },
+      { type: 'typ', vraag: 'Kans om kop te gooien = ___ (decimaal)', juist: ['0,5'] },
+      { type: 'typ', vraag: 'Kans om even te gooien = ___/6 (vereenvoudig)', juist: ['3'] }
+    ]
+  },
+
+  // ===== DOORSTROOM 6e JAAR =====
+  'd6-1': {
+    titel: 'Analyse — 6e jaar doorstroom',
+    theorie: 'Je leert over <strong>integralen en functieonderzoek</strong>.<br><br><strong>Integraal:</strong> oppervlakte onder de grafiek.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is de integraal van 2x?', opties: ['x²', '2', 'x² + C'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van x³?', opties: ['3x²', 'x²', '3x'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van x⁴?', opties: ['4x³', 'x³', '4x'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is de integraal van 1?', opties: ['x + C', '1', '0'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is de afgeleide van 3x²?', opties: ['6x', '3x', '6x²'], juist: 0 },
+      { type: 'typ', vraag: 'Afgeleide van x⁴ = ___x³', juist: ['4'] },
+      { type: 'typ', vraag: 'Integraal van 1 = ___ + C', juist: ['x'] },
+      { type: 'typ', vraag: 'Afgeleide van x⁵ = ___x⁴', juist: ['5'] }
+    ]
+  },
+  'd6-2': {
+    titel: 'Meetkunde — 6e jaar doorstroom',
+    theorie: 'Je leert over <strong>ruimtemeetkunde en vectoren</strong>.<br><br><strong>Volume:</strong> kubus = zijde³, balk = l × b × h.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Volume kubus met zijde 3?', opties: ['9', '27', '81'], juist: 1, svg: 'balk_3_3_3' },
+      { type: 'mc', vraag: 'Volume balk 2 × 3 × 4?', opties: ['9', '24', '12'], juist: 1, svg: 'balk_2_3_4' },
+      { type: 'mc', vraag: 'Volume kubus zijde 4?', opties: ['12', '64', '16'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 5 × 2 × 3?', opties: ['10', '30', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Volume kubus zijde 5?', opties: ['25', '125', '15'], juist: 1 },
+      { type: 'typ', vraag: 'Volume kubus zijde 4 = ___', juist: ['64'] },
+      { type: 'typ', vraag: 'Volume balk 5 × 2 × 3 = ___', juist: ['30'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 6 = ___', juist: ['216'] }
+    ]
+  },
+  'd6-3': {
+    titel: 'Statistiek — 6e jaar doorstroom',
+    theorie: 'Je leert over <strong>normale verdeling en hypothesen</strong>.<br><br><strong>Normale verdeling:</strong> klokvormige grafiek, symmetrisch rond het gemiddelde.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij een normale verdeling, waar ligt het gemiddelde?', opties: ['Links', 'Midden', 'Rechts'], juist: 1 },
+      { type: 'mc', vraag: 'Ongeveer welk percentage ligt binnen 1 standaardafwijking?', opties: ['50%', '68%', '95%'], juist: 1 },
+      { type: 'mc', vraag: 'Percentage binnen 2 standaardafwijkingen?', opties: ['68%', '95%', '99%'], juist: 1 },
+      { type: 'mc', vraag: 'Percentage binnen 3 standaardafwijkingen?', opties: ['95%', '99,7%', '100%'], juist: 1 },
+      { type: 'typ', vraag: 'Percentage binnen 2 standaardafwijkingen = ___%', juist: ['95'] },
+      { type: 'typ', vraag: 'Percentage binnen 1 standaardafwijking = ___%', juist: ['68'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 1e JAAR =====
+  'df1-1': {
+    titel: 'Getallenleer — 1e jaar dubbele finaliteit',
+    theorie: 'Je leert rekenen met <strong>gehele getallen, breuken en procenten</strong>.<br><br><strong>Tip:</strong> 50% = 1/2, 25% = 1/4, 10% = 1/10.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is 10% van 200?', opties: ['10', '20', '30'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 50% als breuk?', opties: ['1/2', '1/4', '1/3'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is 25% van 80?', opties: ['15', '20', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 10% als breuk?', opties: ['1/10', '1/5', '1/2'], juist: 0 },
+      { type: 'mc', vraag: 'Bereken: 50% van 60', opties: ['20', '30', '40'], juist: 1 },
+      { type: 'typ', vraag: 'Bereken: 25% van 80 = ___', juist: ['20'] },
+      { type: 'typ', vraag: 'Bereken: 50% van 60 = ___', juist: ['30'] },
+      { type: 'typ', vraag: 'Bereken: 10% van 100 = ___', juist: ['10'] }
+    ]
+  },
+  'df1-2': {
+    titel: 'Meetkunde — 1e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>vlakke figuren, omtrek en oppervlakte</strong>.<br><br><strong>Formules:</strong> omtrek vierkant = 4z, oppervlakte rechthoek = l × b.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Omtrek vierkant zijde 6?', opties: ['12', '18', '24'], juist: 2, svg: 'vierkant_6' },
+      { type: 'mc', vraag: 'Oppervlakte rechthoek 5 × 4?', opties: ['9', '20', '25'], juist: 1, svg: 'rechthoek_5_4' },
+      { type: 'mc', vraag: 'Omtrek vierkant zijde 4?', opties: ['8', '16', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Oppervlakte vierkant zijde 3?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Oppervlakte rechthoek 6 × 2?', opties: ['8', '12', '16'], juist: 1 },
+      { type: 'typ', vraag: 'Omtrek vierkant zijde 8 = ___', juist: ['32'] },
+      { type: 'typ', vraag: 'Oppervlakte rechthoek 6 × 3 = ___', juist: ['18'] },
+      { type: 'typ', vraag: 'Oppervlakte vierkant zijde 5 = ___', juist: ['25'] }
+    ]
+  },
+  'df1-3': {
+    titel: 'Statistiek — 1e jaar dubbele finaliteit',
+    theorie: 'Je leert <strong>tabellen en grafieken lezen</strong> en het <strong>gemiddelde berekenen</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Gemiddelde van 2, 4 en 6?', opties: ['3', '4', '5'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 5 en 15?', opties: ['5', '10', '15'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 10, 20, 30?', opties: ['15', '20', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 4, 6, 8?', opties: ['5', '6', '7'], juist: 1 },
+      { type: 'typ', vraag: 'Gemiddelde van 1, 3, 5, 7 = ___', juist: ['4'] },
+      { type: 'typ', vraag: 'Gemiddelde van 20 en 30 = ___', juist: ['25'] },
+      { type: 'typ', vraag: 'Gemiddelde van 2, 4, 6, 8 = ___', juist: ['5'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 2e JAAR =====
+  'df2-1': {
+    titel: 'Getallenleer — 2e jaar dubbele finaliteit',
+    theorie: 'Je leert rekenen met <strong>rationale getallen, machten en wortels</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is √36?', opties: ['4', '6', '8'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2³?', opties: ['6', '8', '9'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 3²?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √64?', opties: ['6', '8', '10'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2⁴?', opties: ['8', '16', '32'], juist: 1 },
+      { type: 'typ', vraag: '√64 = ___', juist: ['8'] },
+      { type: 'typ', vraag: '4² = ___', juist: ['16'] },
+      { type: 'typ', vraag: '√100 = ___', juist: ['10'] }
+    ]
+  },
+  'df2-2': {
+    titel: 'Meetkunde — 2e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>congruentie, Pythagoras en Thales</strong>.<br><br><strong>Pythagoras:</strong> a² + b² = c².',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij zijden 5 en 12, schuine zijde?', opties: ['13', '14', '15'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is 5² + 12²?', opties: ['17', '169', '144'], juist: 1 },
+      { type: 'mc', vraag: 'Bij zijden 3 en 4, schuine zijde?', opties: ['5', '6', '7'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is 6² + 8²?', opties: ['14', '100', '48'], juist: 1 },
+      { type: 'typ', vraag: 'Bij zijden 8 en 15, schuine zijde = ___', juist: ['17'] },
+      { type: 'typ', vraag: '3² + 4² = ___', juist: ['25'] },
+      { type: 'typ', vraag: '√169 = ___', juist: ['13'] }
+    ]
+  },
+  'df2-3': {
+    titel: 'Functies — 2e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>eerstegraadsfuncties en evenredigheid</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij y = 3x, wat is y als x = 4?', opties: ['7', '12', '15'], juist: 1 },
+      { type: 'mc', vraag: 'Als 2 kg €6 kost, kost 5 kg?', opties: ['€10', '€15', '€20'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = 2x, wat is y als x = 5?', opties: ['7', '10', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Als 3 broden €9 kosten, kosten 4 broden?', opties: ['€10', '€12', '€15'], juist: 1 },
+      { type: 'typ', vraag: 'Bij y = 2x, y als x = 6 = ___', juist: ['12'] },
+      { type: 'typ', vraag: 'Als 3 broden €9 kosten, kosten 4 broden €___', juist: ['12'] },
+      { type: 'typ', vraag: 'Bij y = 4x, y als x = 3 = ___', juist: ['12'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 3e JAAR =====
+  'df3-1': {
+    titel: 'Getallenleer — 3e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>reële getallen, machten en wortels</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is √121?', opties: ['10', '11', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 3³?', opties: ['9', '27', '81'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √225?', opties: ['12', '15', '18'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 4³?', opties: ['12', '64', '16'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 10²?', opties: ['20', '100', '1000'], juist: 1 },
+      { type: 'typ', vraag: '√225 = ___', juist: ['15'] },
+      { type: 'typ', vraag: '2⁶ = ___', juist: ['64'] },
+      { type: 'typ', vraag: '5² = ___', juist: ['25'] }
+    ]
+  },
+  'df3-2': {
+    titel: 'Meetkunde — 3e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>gelijkvormigheid, Pythagoras en Thales</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij vergroting factor 3, oppervlakte ×?', opties: ['3', '6', '9'], juist: 2 },
+      { type: 'mc', vraag: 'Bij zijden 7 en 24, schuine zijde?', opties: ['25', '26', '27'], juist: 0 },
+      { type: 'mc', vraag: 'Bij zijden 9 en 12, schuine zijde?', opties: ['13', '15', '17'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 9² + 12²?', opties: ['21', '144', '225'], juist: 2 },
+      { type: 'typ', vraag: 'Vergrotingsfactor 2: oppervlakte × ___', juist: ['4'] },
+      { type: 'typ', vraag: 'Bij zijden 9 en 12, schuine zijde = ___', juist: ['15'] },
+      { type: 'typ', vraag: 'Bij zijden 8 en 15, schuine zijde = ___', juist: ['17'] }
+    ]
+  },
+  'df3-3': {
+    titel: 'Functies — 3e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>tweedegraadsfuncties en stelsels</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij y = x², y als x = 5?', opties: ['10', '25', '125'], juist: 1 },
+      { type: 'mc', vraag: 'Grafiek van y = x² is een...', opties: ['Lijn', 'Parabool', 'Cirkel'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = x², y als x = 4?', opties: ['8', '16', '32'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = x², y als x = -4?', opties: ['16', '-16', '8'], juist: 0 },
+      { type: 'typ', vraag: 'Bij y = x², y als x = 6 = ___', juist: ['36'] },
+      { type: 'typ', vraag: 'Bij y = 3x², y als x = 2 = ___', juist: ['12'] },
+      { type: 'typ', vraag: 'Los op: x² = 16. x = 4 of ___', juist: ['-4'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 4e JAAR =====
+  'df4-1': {
+    titel: 'Getallenleer — 4e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>reële getallen en machten</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is 2⁴?', opties: ['8', '16', '32'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is √100?', opties: ['5', '10', '20'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 3⁴?', opties: ['12', '27', '81'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is √400?', opties: ['10', '20', '40'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 2⁶?', opties: ['32', '64', '128'], juist: 1 },
+      { type: 'typ', vraag: '3⁴ = ___', juist: ['81'] },
+      { type: 'typ', vraag: '√400 = ___', juist: ['20'] },
+      { type: 'typ', vraag: '2⁵ = ___', juist: ['32'] }
+    ]
+  },
+  'df4-2': {
+    titel: 'Meetkunde — 4e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>goniometrie en vectoren</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is sin(30°)?', opties: ['0,5', '1', '0'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is cos(60°)?', opties: ['0,5', '1', '0'], juist: 0 },
+      { type: 'mc', vraag: 'Wat is tan(45°)?', opties: ['0', '1', '2'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is sin(90°)?', opties: ['0', '0,5', '1'], juist: 2 },
+      { type: 'mc', vraag: 'Wat is cos(0°)?', opties: ['0', '0,5', '1'], juist: 2 },
+      { type: 'typ', vraag: 'tan(45°) = ___', juist: ['1'] },
+      { type: 'typ', vraag: 'sin(90°) = ___', juist: ['1'] },
+      { type: 'typ', vraag: 'cos(0°) = ___', juist: ['1'] }
+    ]
+  },
+  'df4-3': {
+    titel: 'Functies — 4e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>tweedegraadsfuncties</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bij y = x² - 9, nulpunten?', opties: ['1', '2', '0'], juist: 1 },
+      { type: 'mc', vraag: 'Bij y = x² + 4, nulpunten?', opties: ['0', '1', '2'], juist: 0 },
+      { type: 'mc', vraag: 'Bij y = x² - 4, nulpunten?', opties: ['0', '1', '2'], juist: 2 },
+      { type: 'mc', vraag: 'Bij y = x², nulpunten?', opties: ['0', '1', '2'], juist: 1 },
+      { type: 'typ', vraag: 'Los op: x² = 25. x = 5 of ___', juist: ['-5'] },
+      { type: 'typ', vraag: 'Los op: x² = 36. x = ___ of -6', juist: ['6'] },
+      { type: 'typ', vraag: 'Los op: x² = 49. x = 7 of ___', juist: ['-7'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 5e JAAR =====
+  'df5-1': {
+    titel: 'Analyse — 5e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>afgeleiden en grafieken</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Afgeleide van f(x) = x²?', opties: ['x', '2x', 'x³'], juist: 1 },
+      { type: 'mc', vraag: 'Afgeleide van f(x) = 4x?', opties: ['4', 'x', '4x²'], juist: 0 },
+      { type: 'mc', vraag: 'Afgeleide van f(x) = x³?', opties: ['3x²', 'x²', 'x⁴'], juist: 0 },
+      { type: 'mc', vraag: 'Afgeleide van f(x) = 7?', opties: ['7', '0', 'x'], juist: 1 },
+      { type: 'mc', vraag: 'Afgeleide van f(x) = 2x + 5?', opties: ['2', '2x', '5'], juist: 0 },
+      { type: 'typ', vraag: 'Afgeleide van x³ = ___x²', juist: ['3'] },
+      { type: 'typ', vraag: 'Afgeleide van 7x = ___', juist: ['7'] },
+      { type: 'typ', vraag: 'Afgeleide van x⁴ = ___x³', juist: ['4'] }
+    ]
+  },
+  'df5-2': {
+    titel: 'Meetkunde — 5e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>toegepaste ruimtemeetkunde</strong>.<br><br><strong>Volume:</strong> kubus = z³, balk = l × b × h.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Volume kubus zijde 4?', opties: ['12', '64', '16'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 3 × 4 × 5?', opties: ['12', '60', '20'], juist: 1 },
+      { type: 'mc', vraag: 'Volume kubus zijde 3?', opties: ['9', '27', '81'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 2 × 3 × 4?', opties: ['9', '24', '12'], juist: 1 },
+      { type: 'typ', vraag: 'Volume kubus zijde 5 = ___', juist: ['125'] },
+      { type: 'typ', vraag: 'Volume balk 2 × 3 × 4 = ___', juist: ['24'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 6 = ___', juist: ['216'] }
+    ]
+  },
+  'df5-3': {
+    titel: 'Statistiek — 5e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>beschrijvende statistiek</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Gemiddelde van 4, 8, 12?', opties: ['6', '8', '10'], juist: 1 },
+      { type: 'mc', vraag: 'Mediaan van 2, 4, 6, 8, 10?', opties: ['4', '6', '8'], juist: 1 },
+      { type: 'mc', vraag: 'Modus van 1, 2, 2, 3, 4?', opties: ['1', '2', '3'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 5 en 15?', opties: ['5', '10', '15'], juist: 1 },
+      { type: 'typ', vraag: 'Gemiddelde van 5, 10, 15 = ___', juist: ['10'] },
+      { type: 'typ', vraag: 'Mediaan van 1, 2, 3, 4, 5 = ___', juist: ['3'] },
+      { type: 'typ', vraag: 'Gemiddelde van 10, 20, 30 = ___', juist: ['20'] }
+    ]
+  },
+
+  // ===== DUBBELE FINALITEIT 6e JAAR =====
+  'df6-1': {
+    titel: 'Analyse — 6e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>afgeleiden en functieonderzoek</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Afgeleide van x⁴?', opties: ['4x³', 'x³', '4x'], juist: 0 },
+      { type: 'mc', vraag: 'Afgeleide van 2x³?', opties: ['6x²', '2x²', '3x²'], juist: 0 },
+      { type: 'mc', vraag: 'Afgeleide van 5x²?', opties: ['10x', '5x', '10x²'], juist: 0 },
+      { type: 'mc', vraag: 'Afgeleide van 3?', opties: ['3', '0', 'x'], juist: 1 },
+      { type: 'typ', vraag: 'Afgeleide van x⁵ = ___x⁴', juist: ['5'] },
+      { type: 'typ', vraag: 'Afgeleide van 3x² = ___x', juist: ['6'] },
+      { type: 'typ', vraag: 'Afgeleide van 4x³ = ___x²', juist: ['12'] }
+    ]
+  },
+  'df6-2': {
+    titel: 'Meetkunde — 6e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>goniometrie en vectoren</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Lengte vector (3, 4)?', opties: ['5', '7', '12'], juist: 0 },
+      { type: 'mc', vraag: 'Inproduct (1, 2) en (3, 4)?', opties: ['10', '11', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Lengte vector (6, 8)?', opties: ['10', '12', '14'], juist: 0 },
+      { type: 'mc', vraag: 'Inproduct (2, 3) en (4, 5)?', opties: ['20', '23', '26'], juist: 1 },
+      { type: 'typ', vraag: 'Lengte vector (5, 12) = ___', juist: ['13'] },
+      { type: 'typ', vraag: 'Inproduct (2, 3) en (1, 4) = ___', juist: ['14'] },
+      { type: 'typ', vraag: 'Lengte vector (8, 15) = ___', juist: ['17'] }
+    ]
+  },
+  'df6-3': {
+    titel: 'Statistiek — 6e jaar dubbele finaliteit',
+    theorie: 'Je leert over <strong>kansrekenen</strong>.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Kans op kop?', opties: ['0', '0,5', '1'], juist: 1 },
+      { type: 'mc', vraag: 'Kans op 6 met dobbelsteen?', opties: ['1/6', '1/2', '1'], juist: 0 },
+      { type: 'mc', vraag: 'Kans op 1 of 2 met dobbelsteen?', opties: ['1/6', '2/6', '3/6'], juist: 1 },
+      { type: 'mc', vraag: 'Kans op even nummer met dobbelsteen?', opties: ['1/6', '2/6', '3/6'], juist: 2 },
+      { type: 'typ', vraag: 'Kans op 4 gooien = 1/___', juist: ['6'] },
+      { type: 'typ', vraag: 'Kans op kop = ___ (decimaal)', juist: ['0,5'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 1e JAAR =====
+  'a1-1': {
+    titel: 'Functioneel rekenen — 1e jaar arbeidsmarkt',
+    theorie: 'Je leert <strong>rekenen in het dagelijks leven</strong>: optellen, aftrekken, vermenigvuldigen, delen.<br><br><strong>Tip:</strong> Gebruik een rekenmachine als het moeilijk is.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bereken: 25 + 37', opties: ['52', '62', '72'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 8 × 6', opties: ['42', '48', '54'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 100 - 45', opties: ['45', '55', '65'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 7 × 8', opties: ['48', '56', '64'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 15 + 27', opties: ['32', '42', '52'], juist: 1 },
+      { type: 'mc', vraag: 'Bereken: 6 × 9', opties: ['48', '54', '60'], juist: 1 },
+      { type: 'typ', vraag: 'Bereken: 100 - 45 = ___', juist: ['55'] },
+      { type: 'typ', vraag: 'Bereken: 7 × 8 = ___', juist: ['56'] },
+      { type: 'typ', vraag: 'Bereken: 12 + 8 = ___', juist: ['20'] },
+      { type: 'typ', vraag: 'Bereken: 30 - 12 = ___', juist: ['18'] }
+    ]
+  },
+  'a1-2': {
+    titel: 'Meten — 1e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>lengte, omtrek en oppervlakte</strong>.<br><br><strong>Voorbeeld:</strong> Omtrek van een kamer = 2 × (lengte + breedte).',
+    oefeningen: [
+      { type: 'mc', vraag: 'Omtrek vierkant zijde 4?', opties: ['8', '12', '16'], juist: 1, svg: 'vierkant_4' },
+      { type: 'mc', vraag: 'Oppervlakte rechthoek 3 × 5?', opties: ['8', '15', '16'], juist: 1, svg: 'rechthoek_3_5' },
+      { type: 'mc', vraag: 'Omtrek vierkant zijde 6?', opties: ['12', '18', '24'], juist: 2 },
+      { type: 'mc', vraag: 'Oppervlakte vierkant zijde 3?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Oppervlakte rechthoek 4 × 7?', opties: ['11', '28', '21'], juist: 1 },
+      { type: 'typ', vraag: 'Omtrek vierkant zijde 6 = ___', juist: ['24'] },
+      { type: 'typ', vraag: 'Oppervlakte rechthoek 4 × 7 = ___', juist: ['28'] },
+      { type: 'typ', vraag: 'Oppervlakte vierkant zijde 5 = ___', juist: ['25'] }
+    ]
+  },
+  'a1-3': {
+    titel: 'Geld — 1e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>betalen, wisselgeld en prijzen</strong>.<br><br><strong>Voorbeeld:</strong> Je koopt iets van €7 en betaalt met €10. Je krijgt €3 terug.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Je koopt iets van €8, betaalt met €10. Wisselgeld?', opties: ['€1', '€2', '€3'], juist: 1 },
+      { type: 'mc', vraag: '3 broden van €2 = ?', opties: ['€5', '€6', '€7'], juist: 1 },
+      { type: 'mc', vraag: '2 broden van €3 = ?', opties: ['€5', '€6', '€7'], juist: 1 },
+      { type: 'mc', vraag: 'Je koopt iets van €7, betaalt met €10. Wisselgeld?', opties: ['€2', '€3', '€4'], juist: 1 },
+      { type: 'mc', vraag: '4 appelen van €0,50 = ?', opties: ['€1', '€2', '€3'], juist: 1 },
+      { type: 'typ', vraag: 'Je koopt iets van €5, betaalt met €10. Wisselgeld = €___', juist: ['5'] },
+      { type: 'typ', vraag: '2 broden van €3 = €___', juist: ['6'] },
+      { type: 'typ', vraag: '3 appelen van €1 = €___', juist: ['3'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 2e JAAR =====
+  'a2-1': {
+    titel: 'Functioneel rekenen — 2e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>breuken, procenten en verhoudingen</strong>.<br><br><strong>Tip:</strong> 50% = de helft, 25% = een kwart, 10% = een tiende.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Wat is 50% van 60?', opties: ['20', '30', '40'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 25% van 80?', opties: ['15', '20', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 10% van 200?', opties: ['10', '20', '30'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 50% van 100?', opties: ['25', '50', '75'], juist: 1 },
+      { type: 'mc', vraag: 'Wat is 10% van 50?', opties: ['5', '10', '15'], juist: 0 },
+      { type: 'typ', vraag: '10% van 200 = ___', juist: ['20'] },
+      { type: 'typ', vraag: '50% van 100 = ___', juist: ['50'] },
+      { type: 'typ', vraag: '25% van 100 = ___', juist: ['25'] }
+    ]
+  },
+  'a2-2': {
+    titel: 'Meten — 2e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>inhoud, volume en schaal</strong>.<br><br><strong>Volume:</strong> kubus = z³, balk = l × b × h.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Volume kubus zijde 3?', opties: ['9', '27', '81'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 2 × 3 × 4?', opties: ['9', '24', '12'], juist: 1 },
+      { type: 'mc', vraag: 'Volume kubus zijde 4?', opties: ['12', '64', '16'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 3 × 2 × 5?', opties: ['10', '30', '25'], juist: 1 },
+      { type: 'typ', vraag: 'Volume kubus zijde 5 = ___', juist: ['125'] },
+      { type: 'typ', vraag: 'Volume balk 3 × 2 × 5 = ___', juist: ['30'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 3 = ___', juist: ['27'] }
+    ]
+  },
+  'a2-3': {
+    titel: 'Tabellen — 2e jaar arbeidsmarkt',
+    theorie: 'Je leert <strong>tabellen en grafieken lezen</strong>.<br><br><strong>Tip:</strong> Kijk naar de titel, de assen en de eenheden.',
+    oefeningen: [
+      { type: 'mc', vraag: 'In een tabel: 1 stuk = €2. 3 stuks = ?', opties: ['€4', '€6', '€8'], juist: 1 },
+      { type: 'mc', vraag: 'In een grafiek: bij 2 uur = 10 km. Bij 4 uur = ?', opties: ['15 km', '20 km', '25 km'], juist: 1 },
+      { type: 'mc', vraag: '1 stuk = €3. 4 stuks = ?', opties: ['€9', '€12', '€15'], juist: 1 },
+      { type: 'mc', vraag: '3 uur = 15 km. 1 uur = ?', opties: ['3 km', '5 km', '7 km'], juist: 1 },
+      { type: 'typ', vraag: '1 stuk = €3. 5 stuks = €___', juist: ['15'] },
+      { type: 'typ', vraag: '2 uur = 20 km. 3 uur = ___ km', juist: ['30'] },
+      { type: 'typ', vraag: '1 stuk = €4. 3 stuks = €___', juist: ['12'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 3e JAAR =====
+  'a3-1': {
+    titel: 'Functioneel rekenen — 3e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>procenten, verhoudingen en korting</strong>.<br><br><strong>Korting:</strong> 20% korting op €50 = €10 korting, je betaalt €40.',
+    oefeningen: [
+      { type: 'mc', vraag: '20% korting op €50?', opties: ['€5', '€10', '€15'], juist: 1 },
+      { type: 'mc', vraag: '10% korting op €80?', opties: ['€8', '€10', '€12'], juist: 0 },
+      { type: 'mc', vraag: 'Je betaalt €40 na 20% korting. Oorspronkelijke prijs?', opties: ['€45', '€50', '€55'], juist: 1 },
+      { type: 'mc', vraag: '25% korting op €100?', opties: ['€15', '€25', '€35'], juist: 1 },
+      { type: 'mc', vraag: '15% korting op €200?', opties: ['€15', '€30', '€45'], juist: 1 },
+      { type: 'typ', vraag: '10% korting op €80 = €___ korting', juist: ['8'] },
+      { type: 'typ', vraag: '25% korting op €100 = je betaalt €___', juist: ['75'] },
+      { type: 'typ', vraag: '20% korting op €50 = €___ korting', juist: ['10'] }
+    ]
+  },
+  'a3-2': {
+    titel: 'Meten — 3e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>oppervlakte, inhoud en materiaal</strong>.<br><br><strong>Voorbeeld:</strong> Hoeveel verf heb je nodig voor een muur?',
+    oefeningen: [
+      { type: 'mc', vraag: 'Oppervlakte muur 4 m × 3 m?', opties: ['7 m²', '12 m²', '14 m²'], juist: 1 },
+      { type: 'mc', vraag: 'Volume doos 20 × 30 × 40 cm?', opties: ['24000 cm³', '2400 cm³', '240 cm³'], juist: 0 },
+      { type: 'mc', vraag: 'Oppervlakte vloer 5 × 6?', opties: ['11', '30', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 10 × 10 × 10?', opties: ['30', '1000', '100'], juist: 1 },
+      { type: 'typ', vraag: 'Oppervlakte vloer 5 × 6 = ___ m²', juist: ['30'] },
+      { type: 'typ', vraag: 'Volume balk 10 × 10 × 10 = ___', juist: ['1000'] },
+      { type: 'typ', vraag: 'Oppervlakte muur 3 × 4 = ___ m²', juist: ['12'] }
+    ]
+  },
+  'a3-3': {
+    titel: 'Financieel — 3e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>budget, kosten en facturen</strong>.<br><br><strong>Voorbeeld:</strong> Je hebt €100 en geeft €30 uit. Je hebt nog €70.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Je hebt €100, geeft €30 uit. Hoeveel over?', opties: ['€60', '€70', '€80'], juist: 1 },
+      { type: 'mc', vraag: '2 uur werken aan €15/uur = ?', opties: ['€15', '€30', '€45'], juist: 1 },
+      { type: 'mc', vraag: '3 uur aan €10/uur = ?', opties: ['€20', '€30', '€40'], juist: 1 },
+      { type: 'mc', vraag: 'Je hebt €50, geeft €20 uit. Hoeveel over?', opties: ['€20', '€30', '€40'], juist: 1 },
+      { type: 'typ', vraag: 'Je hebt €50, geeft €20 uit. Je hebt nog €___', juist: ['30'] },
+      { type: 'typ', vraag: '3 uur aan €10/uur = €___', juist: ['30'] },
+      { type: 'typ', vraag: 'Je hebt €100, geeft €40 uit. Je hebt nog €___', juist: ['60'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 4e JAAR =====
+  'a4-1': {
+    titel: 'Functioneel rekenen — 4e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>procenten, intrest en korting</strong>.<br><br><strong>Intrest:</strong> 5% intrest op €1000 = €50 per jaar.',
+    oefeningen: [
+      { type: 'mc', vraag: '5% intrest op €1000?', opties: ['€25', '€50', '€100'], juist: 1 },
+      { type: 'mc', vraag: '10% korting op €80?', opties: ['€8', '€10', '€12'], juist: 0 },
+      { type: 'mc', vraag: '2% intrest op €500?', opties: ['€5', '€10', '€20'], juist: 1 },
+      { type: 'mc', vraag: '15% korting op €200?', opties: ['€15', '€30', '€45'], juist: 1 },
+      { type: 'typ', vraag: '2% intrest op €500 = €___', juist: ['10'] },
+      { type: 'typ', vraag: '15% korting op €200 = €___ korting', juist: ['30'] },
+      { type: 'typ', vraag: '5% intrest op €1000 = €___', juist: ['50'] }
+    ]
+  },
+  'a4-2': {
+    titel: 'Meten — 4e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>volume, gewicht en snelheid</strong>.<br><br><strong>Snelheid:</strong> afstand / tijd. 100 km in 2 uur = 50 km/uur.',
+    oefeningen: [
+      { type: 'mc', vraag: '100 km in 2 uur = ? km/uur', opties: ['25', '50', '100'], juist: 1 },
+      { type: 'mc', vraag: 'Volume balk 2 × 3 × 4?', opties: ['9', '24', '12'], juist: 1 },
+      { type: 'mc', vraag: '150 km in 3 uur = ? km/uur', opties: ['25', '50', '75'], juist: 1 },
+      { type: 'mc', vraag: '60 km in 1 uur = ? km/uur', opties: ['30', '60', '90'], juist: 1 },
+      { type: 'typ', vraag: '150 km in 3 uur = ___ km/uur', juist: ['50'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 4 = ___', juist: ['64'] },
+      { type: 'typ', vraag: '200 km in 4 uur = ___ km/uur', juist: ['50'] }
+    ]
+  },
+  'a4-3': {
+    titel: 'Statistiek — 4e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>grafieken en gemiddelde</strong>.<br><br><strong>Gemiddelde:</strong> som / aantal.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Gemiddelde van 10, 20, 30?', opties: ['15', '20', '25'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 5 en 15?', opties: ['5', '10', '15'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 2, 4, 6?', opties: ['3', '4', '5'], juist: 1 },
+      { type: 'mc', vraag: 'Gemiddelde van 8, 12?', opties: ['8', '10', '12'], juist: 1 },
+      { type: 'typ', vraag: 'Gemiddelde van 2, 4, 6 = ___', juist: ['4'] },
+      { type: 'typ', vraag: 'Gemiddelde van 10 en 20 = ___', juist: ['15'] },
+      { type: 'typ', vraag: 'Gemiddelde van 5 en 25 = ___', juist: ['15'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 5e JAAR =====
+  'a5-1': {
+    titel: 'Functioneel rekenen — 5e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>machtsverheffing en procenten</strong>.<br><br><strong>Macht:</strong> 2³ = 2 × 2 × 2 = 8.',
+    oefeningen: [
+      { type: 'mc', vraag: '2³ = ?', opties: ['6', '8', '9'], juist: 1 },
+      { type: 'mc', vraag: '10% van 300?', opties: ['3', '30', '300'], juist: 1 },
+      { type: 'mc', vraag: '3² = ?', opties: ['6', '9', '12'], juist: 1 },
+      { type: 'mc', vraag: '20% van 150?', opties: ['15', '30', '45'], juist: 1 },
+      { type: 'typ', vraag: '3² = ___', juist: ['9'] },
+      { type: 'typ', vraag: '20% van 150 = ___', juist: ['30'] },
+      { type: 'typ', vraag: '2⁴ = ___', juist: ['16'] }
+    ]
+  },
+  'a5-2': {
+    titel: 'Meten — 5e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>inhoud, volume en schaal</strong>.<br><br><strong>Schaal 1:100:</strong> 1 cm op plan = 100 cm in werkelijkheid.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Schaal 1:100. 2 cm op plan = ?', opties: ['2 m', '20 m', '200 m'], juist: 0 },
+      { type: 'mc', vraag: 'Volume kubus zijde 5?', opties: ['25', '125', '15'], juist: 1 },
+      { type: 'mc', vraag: 'Schaal 1:50. 4 cm op plan = ?', opties: ['100 cm', '150 cm', '200 cm'], juist: 2 },
+      { type: 'mc', vraag: 'Volume balk 4 × 5 × 2?', opties: ['20', '40', '30'], juist: 1 },
+      { type: 'typ', vraag: 'Schaal 1:50. 4 cm op plan = ___ cm', juist: ['200'] },
+      { type: 'typ', vraag: 'Volume balk 4 × 5 × 2 = ___', juist: ['40'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 6 = ___', juist: ['216'] }
+    ]
+  },
+  'a5-3': {
+    titel: 'Financieel — 5e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>loon, belasting en budget</strong>.<br><br><strong>Voorbeeld:</strong> Bruto €2000, netto €1600. Belasting = €400.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Bruto €2000, netto €1600. Belasting?', opties: ['€200', '€400', '€600'], juist: 1 },
+      { type: 'mc', vraag: '€15/uur × 8 uur = ?', opties: ['€100', '€120', '€140'], juist: 1 },
+      { type: 'mc', vraag: 'Bruto €1500, netto €1200. Belasting?', opties: ['€200', '€300', '€400'], juist: 1 },
+      { type: 'mc', vraag: '€12/uur × 5 uur = ?', opties: ['€50', '€60', '€70'], juist: 1 },
+      { type: 'typ', vraag: 'Bruto €1500, netto €1200. Belasting = €___', juist: ['300'] },
+      { type: 'typ', vraag: '€12/uur × 5 uur = €___', juist: ['60'] },
+      { type: 'typ', vraag: 'Bruto €2500, netto €2000. Belasting = €___', juist: ['500'] }
+    ]
+  },
+
+  // ===== ARBEIDSMARKT 6e JAAR =====
+  'a6-1': {
+    titel: 'Functioneel rekenen — 6e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>procenten en verhoudingen</strong>.<br><br><strong>Verhouding:</strong> 2:3 betekent 2 delen van iets en 3 delen van iets anders.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Verhouding 2:3, totaal 10. Hoeveel is het eerste deel?', opties: ['2', '4', '6'], juist: 1 },
+      { type: 'mc', vraag: '15% van 200?', opties: ['15', '30', '45'], juist: 1 },
+      { type: 'mc', vraag: '25% van 400?', opties: ['50', '100', '150'], juist: 1 },
+      { type: 'mc', vraag: 'Verhouding 1:4, totaal 20. Hoeveel is het eerste deel?', opties: ['4', '8', '12'], juist: 0 },
+      { type: 'typ', vraag: '25% van 400 = ___', juist: ['100'] },
+      { type: 'typ', vraag: 'Verhouding 1:4, totaal 20. Eerste deel = ___', juist: ['4'] },
+      { type: 'typ', vraag: '15% van 200 = ___', juist: ['30'] }
+    ]
+  },
+  'a6-2': {
+    titel: 'Meten — 6e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>oppervlakte, inhoud en materiaal</strong>.<br><br><strong>Tip:</strong> Gebruik de juiste eenheden (m², m³, cm³).',
+    oefeningen: [
+      { type: 'mc', vraag: 'Oppervlakte vierkant zijde 5?', opties: ['10', '25', '20'], juist: 1 },
+      { type: 'mc', vraag: 'Volume kubus zijde 6?', opties: ['36', '216', '18'], juist: 1 },
+      { type: 'mc', vraag: 'Oppervlakte vierkant zijde 7?', opties: ['14', '49', '21'], juist: 1 },
+      { type: 'mc', vraag: 'Volume kubus zijde 3?', opties: ['9', '27', '81'], juist: 1 },
+      { type: 'typ', vraag: 'Oppervlakte vierkant zijde 7 = ___', juist: ['49'] },
+      { type: 'typ', vraag: 'Volume kubus zijde 3 = ___', juist: ['27'] },
+      { type: 'typ', vraag: 'Oppervlakte vierkant zijde 4 = ___', juist: ['16'] }
+    ]
+  },
+  'a6-3': {
+    titel: 'Statistiek — 6e jaar arbeidsmarkt',
+    theorie: 'Je leert over <strong>kruistabellen en kansen</strong>.<br><br><strong>Kans:</strong> aantal gunstige uitkomsten / totaal aantal uitkomsten.',
+    oefeningen: [
+      { type: 'mc', vraag: 'Kans op kop?', opties: ['0', '0,5', '1'], juist: 1 },
+      { type: 'mc', vraag: 'Kans op 6 met dobbelsteen?', opties: ['1/6', '1/2', '1'], juist: 0 },
+      { type: 'mc', vraag: 'Kans op 3 gooien met dobbelsteen?', opties: ['1/6', '1/3', '1/2'], juist: 0 },
+      { type: 'mc', vraag: 'Kans op even gooien?', opties: ['1/6', '3/6', '2/6'], juist: 1 },
+      { type: 'typ', vraag: 'Kans op 3 gooien = 1/___', juist: ['6'] },
+      { type: 'typ', vraag: 'Kans op kop = ___ (decimaal)', juist: ['0,5'] }
+    ]
+  }
+};
+
+// ============ SVG-HELPERS ============
+function maakSVG(type) {
+  if (type === 'breukbalk_4_1') return SVG.breukbalk(4, 1);
+  if (type === 'vierkant_5') return SVG.vierkant(5);
+  if (type === 'vierkant_4') return SVG.vierkant(4);
+  if (type === 'vierkant_6') return SVG.vierkant(6);
+  if (type === 'rechthoek_4_6') return SVG.rechthoek(4, 6, '4 × 6');
+  if (type === 'rechthoek_5_4') return SVG.rechthoek(5, 4, '5 × 4');
+  if (type === 'rechthoek_3_5') return SVG.rechthoek(3, 5, '3 × 5');
+  if (type === 'driehoek_3_4_5') return SVG.driehoek('c=5', '3', '4');
+  if (type === 'parabool') return SVG.parabool();
+  if (type === 'rechte') return SVG.rechte();
+  if (type === 'balk_3_3_3') return SVG.balk(3, 3, 3);
+  if (type === 'balk_2_3_4') return SVG.balk(2, 3, 4);
+  return null;
+}
+
+// ============ DATA LAAG ============
+function getData() {
+  try {
+    var raw = localStorage.getItem(DB_KEY);
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return { oefeningen: {} };
+      if (!d.oefeningen || typeof d.oefeningen !== 'object') d.oefeningen = {};
+      return d;
+    }
+  } catch(e) {
+    try { localStorage.removeItem(DB_KEY); } catch(e2) {}
+  }
+  return { oefeningen: {} };
+}
+
+function saveData(d) {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(d)); } catch(e) {}
+}
+
+function isOefeningKlaar(id) {
+  try { return getData().oefeningen[id] === true; } catch(e) { return false; }
+}
+
+function markeerOefeningKlaar(id) {
+  var d = getData();
+  if (!d.oefeningen[id]) {
+    d.oefeningen[id] = true;
+    saveData(d);
+    updateStats();
+  }
+}
+
+function totaalVoortgang() {
+  var klaar = 0, totaal = 0;
+  var keys = Object.keys(oefeningenData);
+  keys.forEach(function(id) {
+    totaal++;
+    if (isOefeningKlaar(id)) klaar++;
+  });
+  return { klaar: klaar, totaal: totaal };
+}
+
+function updateStats() {
+  var t = totaalVoortgang();
+  var balk = document.getElementById('statsBalk');
+  if (balk) {
+    balk.innerHTML = '<span>✅ Klaar: ' + t.klaar + '/' + t.totaal + '</span>' +
+                     '<span>📊 Voortgang: ' + Math.round(t.klaar / t.totaal * 100) + '%</span>';
+  }
+}
+
+// ============ VOORLEZEN ============
+function spreek(tekst) {
+  try {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(tekst));
+    u.lang = 'nl-BE';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+// ============ NAVIGATIE ============
+function kiesFinaliteit(f) {
+  huidigeFinaliteit = f;
+  document.querySelectorAll('.finaliteit-btn').forEach(function(b) {
+    b.classList.toggle('actief', b.dataset.finaliteit === f);
+  });
+  bouwThemas();
+}
+
+function kiesJaar(j) {
+  huidigJaar = j;
+  document.querySelectorAll('.jaar-btn').forEach(function(b) {
+    b.classList.toggle('actief', parseInt(b.dataset.jaar) === j);
+  });
+  bouwThemas();
+}
+
+function bouwThemas() {
+  var themas = themaData[huidigeFinaliteit] && themaData[huidigeFinaliteit][huidigJaar];
+  if (!themas) return;
+
+  var finaliteitNaam = huidigeFinaliteit === 'doorstroom' ? 'Doorstroomfinaliteit' :
+                       huidigeFinaliteit === 'dubbel' ? 'Dubbele finaliteit' : 'Arbeidsmarktfinaliteit';
+  document.getElementById('themasTitel').textContent = finaliteitNaam + ' — ' + huidigJaar + 'e jaar';
+
+  var grid = document.getElementById('themaGrid');
+  grid.innerHTML = '';
+  themas.forEach(function(thema) {
+    var klaar = isOefeningKlaar(thema.id);
+    var kaart = document.createElement('div');
+    kaart.className = 'thema-kaart' + (klaar ? ' voltooid' : '');
+    kaart.innerHTML = '<span class="t-emoji">' + thema.emoji + '</span>' +
+      '<div class="t-titel">' + thema.titel + '</div>' +
+      '<div class="t-sub">' + thema.sub + '</div>';
+    (function(id) { kaart.onclick = function() { openThema(id); }; })(thema.id);
+    grid.appendChild(kaart);
+  });
+
+  updateStats();
+  toonPagina('pagina-themas');
+}
+
+function openThema(id) {
+  huidigThemaId = id;
+  var oef = oefeningenData[id];
+  if (!oef) return;
+
+  document.getElementById('oefeningenTitel').textContent = oef.titel;
+
+  var lijst = document.getElementById('oefeningenLijst');
+  lijst.innerHTML = '';
+
+  var theorieBox = document.createElement('div');
+  theorieBox.className = 'theorie-box';
+  theorieBox.innerHTML = '<strong>📖 Uitleg:</strong><br>' + oef.theorie;
+  lijst.appendChild(theorieBox);
+
+  oef.oefeningen.forEach(function(o, i) {
+    var item = document.createElement('div');
+    item.className = 'oefening-item';
+    item.innerHTML = '<div class="oef-num">' + (i + 1) + '</div>' +
+      '<div class="oef-info">' +
+        '<div class="oef-titel">' + o.vraag + '</div>' +
+      '</div>' +
+      '<div style="font-size:1.2em;">▶️</div>';
+    (function(idx) { item.onclick = function() { openOefening(id, idx); }; })(i);
+    lijst.appendChild(item);
+  });
+
+  toonPagina('pagina-oefeningen');
+}
+
+function openOefening(themaId, index) {
+  var oef = oefeningenData[themaId];
+  if (!oef) return;
+  var o = oef.oefeningen[index];
+  if (!o) return;
+
+  huidigeOefeningId = themaId;
+  oefeningState = { themaId: themaId, oefeningen: oef.oefeningen, index: index };
+
+  document.getElementById('oefeningInhoud').innerHTML = '';
+  bouwOefening(o, document.getElementById('oefeningInhoud'));
+  toonPagina('pagina-oefening');
+}
+
+function terugNaarThemas() {
+  bouwThemas();
+}
+
+function terugNaarOefeningen() {
+  if (huidigThemaId) openThema(huidigThemaId);
+}
+
+function toonPagina(id) {
+  document.querySelectorAll('.pagina').forEach(function(p) { p.classList.remove('actief'); });
+  var pagina = document.getElementById(id);
+  if (pagina) pagina.classList.add('actief');
+  window.scrollTo(0, 0);
+}
+
+// ============ OEFENING BOUWEN ============
+function bouwOefening(o, container) {
+  var box = document.createElement('div');
+  box.className = 'oefening-box';
+
+  if (o.svg) {
+    var svgResult = maakSVG(o.svg);
+    if (svgResult) {
+      var svgBox = document.createElement('div');
+      svgBox.className = 'svg-box';
+      svgBox.innerHTML = svgResult;
+      box.appendChild(svgBox);
+    }
+  }
+
+  if (o.type === 'mc') {
+    var vraag = document.createElement('div');
+    vraag.className = 'mc-vraag';
+    vraag.innerHTML = '<strong>' + escapeHtml(o.vraag) + '</strong>';
+    box.appendChild(vraag);
+
+    var optiesBox = document.createElement('div');
+    optiesBox.className = 'mc-opties';
+    var geklikt = false;
+
+    o.opties.forEach(function(optie, i) {
+      var btn = document.createElement('button');
+      btn.className = 'mc-optie';
+      btn.textContent = optie;
+      btn.onclick = function() {
+        if (geklikt) return;
+        geklikt = true;
+        optiesBox.querySelectorAll('.mc-optie').forEach(function(b) { b.disabled = true; });
+        if (i === o.juist) {
+          btn.classList.add('goed');
+          toonFeedback(box, '✅ Juist!', 'goed');
+          spreek(optie);
+          markeerOefeningKlaar(huidigeOefeningId);
+        } else {
+          btn.classList.add('fout');
+          if (optiesBox.querySelectorAll('.mc-optie')[o.juist]) {
+            optiesBox.querySelectorAll('.mc-optie')[o.juist].classList.add('goed');
+          }
+          toonFeedback(box, '❌ Fout. Het juiste antwoord is: ' + o.opties[o.juist], 'fout');
+        }
+      };
+      optiesBox.appendChild(btn);
+    });
+    box.appendChild(optiesBox);
+  } else if (o.type === 'typ') {
+    var vraag2 = document.createElement('div');
+    vraag2.className = 'mc-vraag';
+    vraag2.innerHTML = '<strong>' + escapeHtml(o.vraag) + '</strong>';
+    box.appendChild(vraag2);
+
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'typ-veld';
+    input.placeholder = 'Typ je antwoord...';
+    input.autocomplete = 'off';
+    box.appendChild(input);
+
+    var checkBtn = document.createElement('button');
+    checkBtn.className = 'btn btn-primary btn-block';
+    checkBtn.textContent = '✅ Controleer';
+    checkBtn.onclick = function() {
+      var antwoord = input.value.trim().toLowerCase().replace(',', '.');
+      if (!antwoord) {
+        toonFeedback(box, '⚠️ Typ eerst een antwoord.', 'fout');
+        return;
+      }
+      var juist = Array.isArray(o.juist) ? o.juist : [o.juist];
+      var isJuist = juist.some(function(j) {
+        return String(j).toLowerCase().replace(',', '.') === antwoord;
+      });
+      if (isJuist) {
+        input.classList.add('goed');
+        toonFeedback(box, '✅ Juist!', 'goed');
+        spreek(antwoord);
+        checkBtn.disabled = true;
+        input.disabled = true;
+        markeerOefeningKlaar(huidigeOefeningId);
+      } else {
+        input.classList.add('fout');
+        toonFeedback(box, '❌ Nog niet juist. Probeer opnieuw.', 'fout');
+        setTimeout(function() { input.classList.remove('fout'); }, 800);
+        input.focus();
+      }
+    };
+    box.appendChild(checkBtn);
+    input.focus();
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.keyCode === 13) checkBtn.click();
+    });
+  }
+
+  container.appendChild(box);
+}
+
+function toonFeedback(container, tekst, type) {
+  var oud = container.querySelector('.feedback');
+  if (oud) oud.remove();
+  var fb = document.createElement('div');
+  fb.className = 'feedback ' + type;
+  fb.textContent = tekst;
+  container.appendChild(fb);
+}
+
+// ============ HULPFUNCTIES ============
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function vraagReset() {
+  if (document.querySelector('.modal-achtergrond')) return;
+  var overlay = document.createElement('div');
+  overlay.className = 'modal-achtergrond';
+  var modal = document.createElement('div');
+  modal.className = 'modal-inhoud';
+  modal.innerHTML = '<h3 style="margin-bottom:15px;color:#333;">Voortgang wissen?</h3>' +
+    '<p style="margin-bottom:20px;color:#666;font-size:0.9em;">Alle oefeningen worden opnieuw vergrendeld.</p>';
+  var btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;gap:10px;';
+  var cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn btn-secondary';
+  cancelBtn.style.flex = '1';
+  cancelBtn.textContent = 'Annuleer';
+  cancelBtn.onclick = function() { document.body.removeChild(overlay); };
+  var okBtn = document.createElement('button');
+  okBtn.className = 'btn btn-primary';
+  okBtn.style.flex = '1';
+  okBtn.textContent = 'Ja, wis alles';
+  okBtn.onclick = function() {
+    try { localStorage.removeItem(DB_KEY); } catch(e) {}
+    document.body.removeChild(overlay);
+    huidigThemaId = null;
+    huidigeOefeningId = null;
+    oefeningState = null;
+    updateStats();
+    bouwThemas();
+  };
+  btnRow.appendChild(cancelBtn);
+  btnRow.appendChild(okBtn);
+  modal.appendChild(btnRow);
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+}
+
+// ============ INIT ============
+function init() {
+  bouwThemas();
+}
+
+window.onerror = function(msg, url, line) {
+  try {
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#c53030;color:white;padding:10px;z-index:9999;font-family:monospace;font-size:0.8em;';
+    box.textContent = 'FOUT: ' + msg + ' (regel ' + line + ')';
+    document.body.appendChild(box);
+    setTimeout(function() { if (box.parentNode) box.parentNode.removeChild(box); }, 8000);
+  } catch(e) {}
+  return false;
+};
+
+window.onload = function() {
+  try { init(); } catch(e) {
+    alert('Opstartfout: ' + e.message);
+    console.error(e);
+  }
+};
+</script>
+</body>
+</html>
